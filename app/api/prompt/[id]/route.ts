@@ -58,7 +58,7 @@ export const DELETE = async (req, props) => {
   try {
     await connectToDB();
     // find singular prompt with id params.id and delete
-    await Prompt.findByIdAndRemove(params.id);
+    await Prompt.findByIdAndDelete(params.id);
 
     // success case
     return new Response("Prompt deleted successfully!", { status: 200 });

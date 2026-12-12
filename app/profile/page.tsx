@@ -8,7 +8,7 @@ import Posts from "@/components/Profile";
 import Loading from "@/components/Loading";
 
 const MyProfile = () => {
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isUploading, setIsUploading] = useState(true);
   const router = useRouter();
@@ -62,7 +62,7 @@ const MyProfile = () => {
     if (session?.user.id) {
       fetchPosts();
     }
-  }, [status]);
+  }, [status, session?.user.id]);
 
   return status === "loading" || isLoading ? (
     <Loading />

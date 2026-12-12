@@ -64,7 +64,7 @@ export async function generateGeminiImageAndSaveToDb(
     }
 
     if (postId) {
-      await updatePrompt({ prompt: null, tag: null, imageUrl: response.image } as PromptData, postId);
+      await updatePrompt({ prompt: null, tag: null, imageUrl: response.image } as unknown as PromptData, postId);
     }
 
     return { image: response.image };
@@ -108,16 +108,13 @@ export async function getPromptByCreatorId(id: string): Promise<string> {
 export async function getUserById(id: string): Promise<string> {
   try {
     await connectToDB();
-    // find singular prompt with id params.id
-    const UseInfo = await User.find({ id: id });
+    const userInfo = await User.findById(id);
 
-    // case where prompt does not exist
-    if (!UseInfo) {
-      return JSON.stringify({ error: "Prompt does not exist." });
+    if (!userInfo) {
+      return JSON.stringify({ error: "User does not exist." });
     }
 
-    // success case
-    return JSON.stringify(UseInfo);
+    return JSON.stringify(userInfo);
   } catch (error) {
     return JSON.stringify({ error: "User does not exist." });
   }
@@ -150,7 +147,7 @@ export async function getPromptImage(id: string): Promise<string | null> {
   try {
     await connectToDB();
     const prompt = await Prompt.findById(id).select("imageUrl");
-    return prompt?.imageUrl;
+    return prompt?.imageUrl ?? null;
   } catch (error) {
     return null;
   }

@@ -23,9 +23,7 @@ const CreatePrompt = () => {
     e.preventDefault();
     setSubmitting(true);
 
-    if (post.tag.substring(0, 1) != "#") {
-      post.tag = "#" + post.tag;
-    }
+    const formattedTag = post.tag.startsWith("#") ? post.tag : `#${post.tag}`;
     // send POST to local api passing in data
     try {
       const response = await fetch("/api/prompt/new", {
@@ -33,7 +31,7 @@ const CreatePrompt = () => {
         body: JSON.stringify({
           prompt: post.prompt,
           userId: session?.user.id,
-          tag: post.tag,
+          tag: formattedTag,
           url: url,
         }),
       });

@@ -51,16 +51,14 @@ const UpdatePrompt = () => {
     e.preventDefault();
     setSubmitting(true);
 
-    if (post.tag.substring(0, 1) != "#") {
-      post.tag = "#" + post.tag;
-    }
+    const formattedTag = post.tag.startsWith("#") ? post.tag : `#${post.tag}`;
     // send PATCH to local api passing to edit
     try {
       const response = await fetch(`/api/prompt/${postId}`, {
         method: "PATCH",
         body: JSON.stringify({
           prompt: post.prompt,
-          tag: post.tag,
+          tag: formattedTag,
         }),
       });
 
@@ -93,7 +91,7 @@ const UpdatePrompt = () => {
 };
 
 const SuspenseWrappedUpdatePrompt = () => (
-  <Suspense>
+  <Suspense fallback={<Loading />}>
     <UpdatePrompt />
   </Suspense>
 );

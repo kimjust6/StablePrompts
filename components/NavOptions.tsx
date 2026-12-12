@@ -70,7 +70,7 @@ const NavOptions = () => {
                 alt="Profile Picture"
                 width={24}
                 height={24}
-                priority={true}
+                preload
                 className="rounded-full -ml-1"
               />
             )}

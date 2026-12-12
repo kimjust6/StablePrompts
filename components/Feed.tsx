@@ -23,7 +23,7 @@ const Feed = () => {
       setPosts(allPosts);
     } else {
       // check if post includes substring
-      const filteredPosts = allPosts.filter(
+      const filteredPosts = (allPosts ?? []).filter(
         (p) =>
           p.prompt.toLowerCase().includes(text) ||
           p.tag.toLowerCase().includes(text) ||

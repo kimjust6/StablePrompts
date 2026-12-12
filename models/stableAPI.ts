@@ -1,4 +1,4 @@
-import { Schema, model, models } from "mongoose";
+import { InferSchemaType, Model, Schema, model, models } from "mongoose";
 
 const StableApiSchema = new Schema({
   url: {
@@ -7,6 +7,10 @@ const StableApiSchema = new Schema({
   },
 });
 
+type StableApiType = InferSchemaType<typeof StableApiSchema>;
+
 // use the StableAPI model, || or else create it using StableApiSchema
-const StableAPI = models.stableapi || model("stableapi", StableApiSchema);
+const StableAPI =
+  (models.stableapi as Model<StableApiType>) ||
+  model("stableapi", StableApiSchema);
 export default StableAPI;

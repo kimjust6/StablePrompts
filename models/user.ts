@@ -1,4 +1,4 @@
-import { Schema, model, models } from "mongoose";
+import { InferSchemaType, Model, Schema, model, models } from "mongoose";
 
 const UserSchema = new Schema({
   id: {
@@ -22,6 +22,8 @@ const UserSchema = new Schema({
   },
 });
 
+type UserType = InferSchemaType<typeof UserSchema>;
+
 // check if models.User exists, || if not create model User with UserSchema
-const User = models.user2 || model("user2", UserSchema);
+const User = (models.user2 as Model<UserType>) || model("user2", UserSchema);
 export default User;
