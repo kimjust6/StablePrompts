@@ -20,7 +20,7 @@ const Nav = () => {
             src="/assets/images/logo.svg"
             width={45}
             height={45}
-            priority
+            preload
             alt="logo"
           />
           <p className="logo_text">Stable Prompts</p>

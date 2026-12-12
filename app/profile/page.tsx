@@ -62,7 +62,7 @@ const MyProfile = () => {
     if (session?.user.id) {
       fetchPosts();
     }
-  }, [status]);
+  }, [status, session?.user.id]);
 
   return status === "loading" || isLoading ? (
     <Loading />

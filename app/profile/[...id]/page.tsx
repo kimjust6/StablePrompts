@@ -8,8 +8,9 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, use } from "react";
 
-const userPage = (props) => {
+const UserPage = (props: { params: Promise<{ id: string[] }> }) => {
   const params = use(props.params);
+  const profileId = Array.isArray(params.id) ? params.id[0] : params.id;
   const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [firstName, setFirstName] = useState<string>("");
@@ -17,34 +18,38 @@ const userPage = (props) => {
   const router = useRouter();
   const { data: session, status } = useSession();
   useEffect(() => {
-    if (status === "authenticated" && session?.user.id == params.id) {
+    if (status === "authenticated" && session?.user.id === profileId) {
       router.push("/profile");
+      return;
     }
 
     const fetchPosts = async () => {
       try {
-        const response = await getPromptByCreatorId(params.id);
+        const response = await getPromptByCreatorId(profileId);
         const responsePosts = JSON.parse(response);
         if (responsePosts.length) {
           setFirstName(responsePosts[0].creator.fName);
           setPosts(responsePosts);
         } else {
-          const user = await getUserById(params.id);
+          const user = await getUserById(profileId);
           const parsedUser = JSON.parse(user);
-          if (parsedUser?.fName ?? true) {
+          if (!parsedUser?.fName) {
             setNoUser(true);
           } else {
             setFirstName(parsedUser.fName);
           }
         }
-        setIsLoading(false);
       } catch (err) {
         setNoUser(true);
+      } finally {
+        setIsLoading(false);
       }
     };
 
-    fetchPosts();
-  }, [status]);
+    if (profileId) {
+      fetchPosts();
+    }
+  }, [status, profileId, session?.user.id, router]);
 
   return noUser ? (
     <UserDNE />
@@ -65,4 +70,4 @@ const userPage = (props) => {
   );
 };
 
-export default userPage;
+export default UserPage;

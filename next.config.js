@@ -1,9 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   // output: "standalone",
   images: {
     remotePatterns: [
@@ -20,14 +17,6 @@ const nextConfig = {
         hostname: "stable2.justinkim.win",
       },
     ],
-  },
-  experimental: {
-    // turbo: {
-    //     resolveAlias: {
-    //         underscore: "lodash",
-    //         mocha: { browser: "mocha/browser-entry.js" },
-    //     },
-    // },
   },
 };
 

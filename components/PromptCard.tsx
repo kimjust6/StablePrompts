@@ -18,7 +18,6 @@ import { useState, useEffect } from "react";
 import Loading from "./Loading";
 import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
-import { is } from "date-fns/locale";
 import { IPrompt } from "@/utils/Interfaces";
 
 interface PromptCardProps {
@@ -167,10 +166,9 @@ const PromptCard = ({
               <Image
                 className="mt-4"
                 alt="ai generated image"
-                width="512"
-                height="512"
+                width={512}
+                height={512}
                 src={`data:image/png;base64,${myImage}`}
-              // src={myImage}
               />
             ) : (
               <></>
@@ -201,16 +199,11 @@ const PromptCard = ({
                   setIsLoading(false);
                 }}
                 disabled={isLoading}>
-                {myImage === "" ? (
-                  "Generate Image"
-                ) : myImage === null ? (
-                  <>
-                    {/* <ReloadIcon className="mr-2 h-4 w-4 animate-spin" />{" "} */}
-                    Generating Image
-                  </>
-                ) : (
-                  "Regenerate Image"
-                )}
+                {isLoading
+                  ? "Generating Image"
+                  : !myImage
+                    ? "Generate Image"
+                    : "Regenerate Image"}
               </Button>
             </div>
           </div>

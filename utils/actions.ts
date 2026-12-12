@@ -108,16 +108,13 @@ export async function getPromptByCreatorId(id: string): Promise<string> {
 export async function getUserById(id: string): Promise<string> {
   try {
     await connectToDB();
-    // find singular prompt with id params.id
-    const UseInfo = await User.find({ id: id });
+    const userInfo = await User.findById(id);
 
-    // case where prompt does not exist
-    if (!UseInfo) {
-      return JSON.stringify({ error: "Prompt does not exist." });
+    if (!userInfo) {
+      return JSON.stringify({ error: "User does not exist." });
     }
 
-    // success case
-    return JSON.stringify(UseInfo);
+    return JSON.stringify(userInfo);
   } catch (error) {
     return JSON.stringify({ error: "User does not exist." });
   }
