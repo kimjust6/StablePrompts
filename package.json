@@ -42,15 +42,15 @@
     "@vercel/analytics": "^1.6.1",
     "async": "^3.2.6",
     "autoprefixer": "10.4.23",
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
     "eslint-config-next": "^16.5.1",
     "lucide-react": "^0.562.0",
-    "mongodb": "^5.9.2",
-    "mongoose": "^7.8.11",
+    "mongodb": "~7.9.0",
+    "mongoose": "^9.13.4",
     "next": "^16.5.1",
     "next-auth": "^4.24.15",
     "next-themes": "^0.4.6",
@@ -62,7 +62,7 @@
     "react-spinners": "^0.17.0",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "19.2.7",
@@ -74,7 +74,6 @@
     "@types/react": "19.2.7",
     "postcss": "^8.5.23",
     "sharp": "^0.35.3",
-    "tar": "^7.5.22",
     "uuid": "^14.0.0"
   }
 }

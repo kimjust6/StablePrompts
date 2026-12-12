@@ -64,7 +64,7 @@ export async function generateGeminiImageAndSaveToDb(
     }
 
     if (postId) {
-      await updatePrompt({ prompt: null, tag: null, imageUrl: response.image } as PromptData, postId);
+      await updatePrompt({ prompt: null, tag: null, imageUrl: response.image } as unknown as PromptData, postId);
     }
 
     return { image: response.image };
@@ -147,7 +147,7 @@ export async function getPromptImage(id: string): Promise<string | null> {
   try {
     await connectToDB();
     const prompt = await Prompt.findById(id).select("imageUrl");
-    return prompt?.imageUrl;
+    return prompt?.imageUrl ?? null;
   } catch (error) {
     return null;
   }

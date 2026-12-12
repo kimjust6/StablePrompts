@@ -134,7 +134,7 @@ const PromptCard = ({
                 variant="link"
                 className="-mb-5 -mt-1 text-card-foreground/90"
                 onClick={() => {
-                  handleEdit(post);
+                  handleEdit?.(post);
                 }}>
                 Edit
               </Button>
@@ -142,7 +142,7 @@ const PromptCard = ({
                 variant="link"
                 className="-mb-5 -mt-1 text-destructive dark:text-red-500"
                 onClick={() => {
-                  handleDelete(post);
+                  handleDelete?.(post);
                 }}>
                 Delete
               </Button>

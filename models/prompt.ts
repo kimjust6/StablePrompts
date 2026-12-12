@@ -1,4 +1,4 @@
-import { Schema, model, models } from "mongoose";
+import { InferSchemaType, Model, Schema, model, models } from "mongoose";
 
 const PromptSchema = new Schema({
   creator: {
@@ -17,6 +17,9 @@ const PromptSchema = new Schema({
   },
 });
 
+type PromptType = InferSchemaType<typeof PromptSchema>;
+
 // use the Prompt model, || or else create it using PromptSchema
-const Prompt = models.prompt2 || model("prompt2", PromptSchema);
+const Prompt =
+  (models.prompt2 as Model<PromptType>) || model("prompt2", PromptSchema);
 export default Prompt;
